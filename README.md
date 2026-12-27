@@ -7,8 +7,8 @@ An add-on for GTA San Andreas. It is part of [my custom GTA San Andreas mod set]
 ## What you need
 
 - GTA San Andreas **1.0 US** (`gta_sa.exe`). Other versions have other addresses, and Steam and Rockstar copies must be downgraded first.
-- [Mod Loader](https://github.com/thelink2012/modloader) and an ASI loader.
-- Made for SA Proper Shaders 12-26 by Junior_Djjr and Jéssica Natália ([Patreon](https://www.patreon.com/djjr)). It also works without.
+- [Mod Loader](https://github.com/thelink2012/modloader) and an [ASI loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader).
+- Made for [SA Proper Shaders](https://www.patreon.com/djjr) 12-26 by Junior_Djjr and Jéssica Natália. It also works without.
 
 ## Install
 
@@ -28,7 +28,7 @@ The game has a pause flag, CTimer::m_CodePause, that stops the world, the clock 
 menu. Proper Shaders shows its last frame again while the flag is set, or while the time step is close to 0, and then
 a changed setting would not be visible. So in each frozen frame we set the flag before the game updates its timer,
 and clear it, with a small time step, after the lights are set for the time of day and before the scene is drawn.
-Proper Ragdoll moves the bodies from its hook on the call that sets those lights, unless the flag is set, so we clear
+[Proper Ragdoll](https://www.patreon.com/jessica_natalia) moves the bodies from its hook on the call that sets those lights, unless the flag is set, so we clear
 the flag only when that call has returned.
 
 The lights are added again in every frame, and the ones added by code that stops with the world would go out. We
