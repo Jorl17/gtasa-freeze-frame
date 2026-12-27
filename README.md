@@ -28,11 +28,11 @@ I normally install my whole game with [App Recipes](https://github.com/Jorl17/ap
 
 ## How it works
 
-**The problem.** The game has a pause flag, `CTimer::m_CodePause`, that stops the world, the clock and the sounds without opening the menu. But while this flag is set, or while the time step is close to 0, Proper Shaders shows its last frame again, so a changed setting would not be visible.
+**The problem.** The game has a pause flag, `CTimer::m_CodePause`, that stops the world, the clock and the sounds without opening the menu. But while this flag is set, or while the time step is close to 0, [Proper Shaders](https://www.patreon.com/djjr) shows its last frame again, so a changed setting would not be visible.
 
 **What we do.** In each frozen frame we set the flag before the timer is updated, so the world stands still. After the lights for the time of day are set and before the scene is drawn, we clear the flag again and set a small time step, so the scene is drawn as usual. [Proper Ragdoll](https://www.patreon.com/jessica_natalia) also moves its bodies in the call that sets those lights, unless the flag is set. For that reason we clear the flag only after that call.
 
-**Lights.** All lights are added again in every frame. Lights from code that stops with the world would go out. When Proper Shaders is installed, we record the lights of each frame and add the missing ones ourselves during a freeze.
+**Lights.** All lights are added again in every frame. Lights from code that stops with the world would go out. When [Proper Shaders](https://www.patreon.com/djjr) is installed, we record the lights of each frame and add the missing ones ourselves during a freeze.
 
 ### Addresses in gta_sa.exe 1.0 US
 
@@ -51,7 +51,7 @@ We read, call or change these addresses:
 
 ## Build and tests
 
-Put the `bin` folder of llvm-mingw in `PATH` and run this in a shell such as Git Bash:
+Put the `bin` folder of [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) in `PATH` and run this in a shell such as [Git Bash](https://git-scm.com/downloads):
 
     sh build.sh
 
