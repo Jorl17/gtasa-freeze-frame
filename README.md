@@ -28,7 +28,7 @@ I normally install my whole game with [App Recipes](https://github.com/Jorl17/ap
 
 ## How it works
 
-**The problem.** The game has a pause flag, `CTimer::m_CodePause`, that stops the world, the clock and the sounds without opening the menu. But while this flag is set, or while the time step is close to 0, [Proper Shaders](https://www.patreon.com/djjr) shows its last frame again, so a changed setting would not be visible.
+**The problem.** There is a pause flag in the game, `CTimer::m_CodePause`, that stops the world, the clock and the sounds without opening the menu. But while this flag is set, or while the time step is close to 0, [Proper Shaders](https://www.patreon.com/djjr) shows the last frame again, so you would not see a changed setting.
 
 **What we do.** In each frozen frame we set the flag before the timer is updated, so the world stands still. After the lights for the time of day are set and before the scene is drawn, we clear the flag again and set a small time step, so the scene is drawn as usual. [Proper Ragdoll](https://www.patreon.com/jessica_natalia) also moves its bodies in the call that sets those lights, unless the flag is set. For that reason we clear the flag only after that call.
 
